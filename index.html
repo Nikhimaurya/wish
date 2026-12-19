@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAPPY CRISMISTMAS DAY FROM NIKHIL MAURYA</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #b3001b, #59000d);
+      color: #fff8dc;
+      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+      text-align: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+    #santa {
+      font-size: 4rem;
+      animation: wobble 0.6s infinite alternate ease-in-out;
+    }
+    #msg {
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      font-weight: bold;
+      margin: 18px 0;
+      text-shadow: 3px 3px 0 #0b5d1e;
+      min-height: 4.5rem;
+    }
+    #joke {
+      font-size: 1.15rem;
+      background: #0b5d1e;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .snow {
+      position: fixed;
+      top: -10px;
+      font-size: 1.2rem;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+    @keyframes wobble {
+      from { transform: rotate(-14deg) scale(1); }
+      to { transform: rotate(14deg) scale(1.15); }
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="santa">🎅🕺</div>
+  <div id="msg"></div>
+  <div id="joke">Santa checked the list twice... still ate your cookies! 🍪</div>
+
+  <script>
+    const text = "HAPPY CRISMISTMAS DAY FROM NIIKHIL";
+    const msg = document.getElementById("msg");
+    let i = 0;
+
+    function typeNext() {
+      if (i < text.length) {
+        msg.textContent += text[i++];
+        setTimeout(typeNext, 95);
+      } else {
+        document.getElementById("joke").style.opacity = 1;
+      }
+    }
+    typeNext();
+
+    for (let s = 0; s < 28; s++) {
+      const flake = document.createElement("div");
+      flake.className = "snow";
+      flake.textContent = s % 3 === 0 ? "🎄" : "❄️";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.animationDuration = 3 + Math.random() * 4 + "s";
+      flake.style.animationDelay = Math.random() * 3 + "s";
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
